@@ -5,47 +5,27 @@ Decomposition of Inertial Sequences by Segmentation and Clustering in Tandem.
 
 Companion code for [Fayat et al. 2024. (preprint)](https://www.biorxiv.org/content/10.1101/2024.09.20.613901v1), doi:[10.1101/2024.09.20.613901](https://doi.org/10.1101/2024.09.20.613901). If you use parts of this code in a scientific publication, please be kind enough to include a citation of the original paper.
 
+This repository is a fork of [rfayat/DISSeCT](https://github.com/rfayat/DISSeCT), written by Romain Fayat, and is maintained by [TheSpatialBrain](https://github.com/TheSpatialBrain).
+
 ## Installation
 
-### Basic installation
-Create a virtual environment and install the requirements using conda:
+The project is managed with [uv](https://docs.astral.sh/uv/), which installs Python and all dependencies in a virtual environment inside the project folder (`.venv`). Conda is not needed. If uv is not installed yet, follow its [installation instructions](https://docs.astral.sh/uv/getting-started/installation/).
+
 ```bash
-$ conda env create -f dissect_env.yml
+git clone https://github.com/TheSpatialBrain/DISSeCT
+cd DISSeCT
+uv sync --extra polar
 ```
 
-Alternatively you can create the environment as follows:
-```bash
-$ conda create -c conda-forge --name dissect python=3.7.6 cython=0.29.17 ipython=7.13.0 ipykernel=5.1.4 jupyter=1.0.0 matplotlib=3.1.3 notebook=6.0.3 numpy=1.21.5 pandas=1.3.5 scikit-learn=0.23.2 scipy=1.7.3 seaborn=0.12.2 umap-learn=0.5.2
-$ conda activate dissect
-$ pip install ahrs==0.3.0 distinctipy==1.2.2 ruptures==1.1.6 ssqueezepy==0.6.3
-```
+`uv sync` reads `pyproject.toml`, installs Python 3.14 if needed, and creates `.venv` with the exact package versions recorded in `uv.lock` (identical on Linux, macOS and Windows). The `polar` extra adds the requirements of the polar plots (notebook `05_polar_plot`): [cartopy](https://scitools.org.uk/cartopy/) and [rfayat/angle_visualization](https://github.com/rfayat/angle_visualization). Omit `--extra polar` if you do not need them. Recent versions of cartopy are installed from wheels and do not need a separate installation of GEOS or PROJ.
 
+To run the example notebooks, either:
 
+- start Jupyter from the project: `uv run jupyter lab`;
+- or open the notebooks in VS Code or Positron and select the interpreter of the project's `.venv`.
 
-You can now activate the environment and launch jupyter notebook to run the example notebooks:
-```bash
-$ conda activate dissect
-$ jupyter notebook
-```
-### Additional requirement for fast attitude estimate
-The pure-python implementation of the Extended Kalman Filter for attitude estimate from inertial data provided in the [ahrs toolbox](https://ahrs.readthedocs.io/en/latest/) is not designed for efficiency and is therefore very slow. To circumvent this issue, I reimplemented some AHRS filters in a compilable version with Cython, using [Mayitzin/ahrs](https://github.com/Mayitzin/ahrs) as Python wrappers, yielding much better computation time while being easy to integrate in computation pipelines written in Python.
+Notebook `02_features` computes a continuous wavelet transform of the whole recording, which needs about 6 GB of memory for the example data.
 
-After activating your virtual environment, you can install this Cython version of AHRS filters by running the installation instructions from [rfayat/AHRS_cython](https://github.com/rfayat/AHRS_cython).
+### Attitude estimate
 
-In case you did not manage to complete this step (e.g. compilation issue), the pipeline will fall back on the pure-Python implementation of the Extended Kalman Filter but will be much slower to run.
-
-
-### Additional requirements for polar plots
-
-If you wish to use the 2D projection of 3D trajectories on the unit sphere, follow the [instructions](https://libgeos.org/usage/install/) for installing `geos`.
-
-
-Then install cartopy and its requirements:
-```bash
-$ conda install -c conda-forge geos=3.8.1 proj=7.0.0 cartopy=0.17.0
-```
-
-Lastly, follow the instructions for installing [rfayat/angle_visualization](https://github.com/rfayat/angle_visualization).
-
-Troubleshooting instructions for installing cartopy are available in the README of [angle_visualization](https://github.com/rfayat/angle_visualization?tab=readme-ov-file#troubleshooting).
-
+The attitude (tilt) of the head is estimated with the Extended Kalman Filter of the [ahrs](https://github.com/Mayitzin/ahrs) package (version 0.4.0), as ported to [Numba](https://numba.pydata.org/) in [TheSpatialBrain/IMU-analysis](https://github.com/TheSpatialBrain/IMU-analysis), which `uv sync` installs automatically. It replaces [rfayat/AHRS_cython](https://github.com/rfayat/AHRS_cython), which needed a compiler and relied on `ahrs` 0.3.0, whose EKF has an incorrect measurement Jacobian: the attitude estimates therefore differ slightly from those of the original paper (median difference of about 4 degrees on the example recording), and match the accelerometer of a still head slightly better.
