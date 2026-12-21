@@ -1,7 +1,6 @@
 # DISSeCT
-[![DOI](https://zenodo.org/badge/690040136.svg)](https://zenodo.org/badge/latestdoi/690040136)
 
-Decomposition of Inertial Sequences by Segmentation and Clustering in Tandem.
+DISSeCT stands for "Decomposition of Inertial Sequences by Segmentation and Clustering in Tandem".
 
 Companion code for [Fayat et al., PLoS Biol 2025](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3003431). If you use parts of this code in a scientific publication, please be kind enough to include a citation of the original paper.
 
