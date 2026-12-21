@@ -65,7 +65,12 @@ def split_and_map(X, split_index, func, n_jobs=None):
 
     If n_jobs is not None, computations are performed in parallel.
     """
-    X_split = np.split(X, split_index)
+    if isinstance(X, (pd.DataFrame, pd.Series)):
+        # np.split no longer returns pandas objects with pandas >= 3
+        bounds = [0, *split_index, len(X)]
+        X_split = [X.iloc[i:j] for i, j in zip(bounds[:-1], bounds[1:])]
+    else:
+        X_split = np.split(X, split_index)
     if n_jobs is None:
         return [*map(func, X_split)]
     return Parallel(n_jobs=n_jobs)(delayed(func)(x) for x in X_split)
