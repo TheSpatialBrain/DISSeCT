@@ -90,7 +90,8 @@ def interpolate_saturated(X, threshold=999):
     """Interpolate values of each column > threshold or < -threshold.
 
     We suppose here that the samples are obtained using a constant sampling
-    rate. X is not modified.
+    rate. X is not modified. The first and last samples must not be saturated
+    (no extrapolation).
     """
     X = np.array(X, dtype=float)  # copy, so that the input is not modified
     # Interpolate saturated gyroscope values

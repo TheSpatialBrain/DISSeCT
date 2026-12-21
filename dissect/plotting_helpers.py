@@ -3,7 +3,6 @@
 Author: Romain FAYAT, February 2024"""
 from cycler import cycler
 import numpy as np
-import warnings
 from mpl_toolkits.mplot3d import Axes3D
 import seaborn as sns
 import matplotlib.pyplot as plt
@@ -13,9 +12,9 @@ from .utils import\
     grab_current_axis, iterate_if_first_arg_is_iterable, grab_ax_boundaries
 try:
     from angle_visualization import plot_projected_euclidean
-except ImportError:
-    warnings.warn("2D ", DeprecationWarning)
-    
+except ImportError:  # optional dependency, see plot_projected_euclidean_gradient
+    plot_projected_euclidean = None
+
 
 RGB = ["#D55E00", "#009E73", "#0072B2"]
 GREEN, PURPLE = "#74b652", "#7b52ae"
@@ -50,7 +49,7 @@ def plot_line_horizontal(y, ax=None, **kwargs):
 
 
 @grab_current_axis
-def plot_sphere(radius=1, origin=[0., 0., 0.], steps=10, ax=None, **kwargs):
+def plot_sphere(radius=1, origin=(0., 0., 0.), steps=10, ax=None, **kwargs):
     """Plot a 3D sphere on a 3D axis.
     
     kwargs are passed to ax.plot_surface
@@ -65,8 +64,9 @@ def plot_sphere(radius=1, origin=[0., 0., 0.], steps=10, ax=None, **kwargs):
 
 
 @grab_current_axis
-def plot_xyz(length=1., origin=np.array([0., 0., 0.]), ax=None, **kwargs):
+def plot_xyz(length=1., origin=None, ax=None, **kwargs):
     "Plot xyz vectors."
+    origin = np.zeros(3) if origin is None else np.asarray(origin, dtype=float)
     for c, x in zip(RGB, np.eye(3)):
         ax.plot(*np.c_[origin, length * x + origin], c=c, **kwargs)
     return ax
@@ -113,6 +113,8 @@ def plot_gradient(X, ax=None, color=None, cmap=None, **kwargs):
         L = LineCollection(S, color=color, **kwargs)
     elif X.shape[1] == 3:
         L = Line3DCollection(S, color=color, **kwargs)
+    else:
+        raise ValueError("X must have 2 or 3 columns.")
     ax.add_collection(L)
     ax.autoscale()
     return ax
@@ -124,7 +126,12 @@ def plot_projected_euclidean_gradient(x, ax=None, cmap="viridis", **kwargs):
     
     Can be quite slow for large time series, if you find an equivalent to LineCollection
     generating similar plots (instead of the for loop), feel free to open a pull request.
+
+    Requires the optional dependency angle_visualization (`uv sync --extra polar`).
     """
+    if plot_projected_euclidean is None:
+        raise ImportError("plot_projected_euclidean_gradient requires angle_visualization: "
+                          "install it with `uv sync --extra polar`.")
     if isinstance(cmap, str):
         cmap = sns.color_palette(cmap, as_cmap=True)
     for i in range(len(x) - 1):

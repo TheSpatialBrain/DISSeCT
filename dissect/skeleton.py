@@ -3,7 +3,6 @@
 Designed to deal with coordinate format obtained using anipose.
 
 Author: Romain FAYAT, February 2024"""
-import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
 import pandas as pd
 import numpy as np
@@ -11,7 +10,6 @@ from typing import List
 from .utils import grab_current_axis
 import seaborn as sns
 from scipy.spatial.transform import Rotation as R
-import re
 
 # Hard-coded joints for the pose
 SCHEME = [
@@ -66,8 +64,8 @@ def bodyparts_from_scheme(scheme: List[List[str]]):
     bodyparts = []
     for pair in scheme:
         bodyparts = [*bodyparts, *pair]
-    # Return the unique elements of the list
-    return list(set(bodyparts))
+    # Return the unique elements of the list, in order of first appearance
+    return list(dict.fromkeys(bodyparts))
 
 
 def get_points(pose_frame: pd.Series, bodyparts: List[str]):
@@ -99,8 +97,8 @@ def translate_pose(pose, x=0, y=0, z=0, scheme=SCHEME):
     "Translate a pose time series."
     pose_new = pose[["chunk", "fnum"]].copy()
 
-    for pattern, offset in zip(["_x", "_y", "_z"], [x, y, z]):
-        col_axis = [p for p in list(pose) if re.search(pattern, p)]
+    for suffix, offset in zip(["_x", "_y", "_z"], [x, y, z]):
+        col_axis = [p for p in list(pose) if p.endswith(suffix)]
         for c in col_axis:
             pose_new[c] = pose[c].values.copy() + offset
 

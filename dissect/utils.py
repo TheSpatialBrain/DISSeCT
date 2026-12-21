@@ -4,7 +4,6 @@ from functools import wraps
 import pandas as pd
 import numpy as np
 from typing import Iterable
-from functools import wraps
 import matplotlib.pyplot as plt
 
 ## -----------Matplotlib utils-----------
@@ -79,7 +78,6 @@ def split_and_map(X, split_index, func, n_jobs=None):
 def agglomerate(X, by, agg_func="mean", return_categories=False):
     "Agglomerate values of X by a set of categories."
     d = pd.DataFrame(X, index=pd.Index(by, name="by"))
-    d.reset_index(drop=False)
     agglomerated = d.groupby(by="by").agg(agg_func)
     if return_categories:
         return agglomerated.values, agglomerated.index.values
@@ -109,12 +107,9 @@ def handle_col_names(f):
             X = X.values
         elif columns is None:
             columns = [f"{i}" for i in range(X.shape[1])]
-        else:
-            try:
-                assert len(columns) == X.shape[1]
-            except AssertionError:
-                raise ValueError("columns must have the same length as the"
-                                 " number of columns in X")
+        elif len(columns) != X.shape[1]:
+            raise ValueError("columns must have the same length as the"
+                             " number of columns in X")
         return f(X, *args, columns=columns, **kwargs)
 
     return g
