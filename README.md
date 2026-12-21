@@ -78,7 +78,7 @@ The `polar` extra adds the packages needed for the polar plots of notebook `05_p
 
 ### 6. Open the example notebooks
 
-The notebooks are in the folder `notebooks`, numbered in the order of the pipeline (`00_preprocessing` to `05_polar_plot`). Either:
+The notebooks are in the folder `notebooks`, numbered in the order of the pipeline (`00_attitude_estimation` to `05_polar_plot`). Either:
 
 - **With JupyterLab**, from the `DISSeCT` folder:
   ```bash
@@ -106,6 +106,8 @@ uv sync --extra polar
 ### Attitude estimate
 
 The attitude (tilt) of the head is estimated with the Extended Kalman Filter of the [ahrs](https://github.com/Mayitzin/ahrs) package (version 0.4.0), as ported to [Numba](https://numba.pydata.org/) in [TheSpatialBrain/IMU-analysis](https://github.com/TheSpatialBrain/IMU-analysis), which `uv sync` installs automatically. It replaces [rfayat/AHRS_cython](https://github.com/rfayat/AHRS_cython), which needed a compiler and relied on `ahrs` 0.3.0, whose EKF has an incorrect measurement Jacobian: the attitude estimates therefore differ slightly from those of the original paper (median difference of about 4 degrees on the example recording), and match the accelerometer of a still head slightly better.
+
+DISSeCT calls the functions of IMU-analysis directly (`imu_analysis.ahrs.ekf()` and `gravity_in_sensor_frame()`), with the parameters of [Fayat et al., 2021](https://doi.org/10.3390/s21186318) (`var_acc = 2e-3`, `var_gyr = 0.75`, `frame = "NED"`): see `notebooks/00_attitude_estimation.ipynb`. IMU-analysis also provides the steps that come before, for new recordings: offsets, alignment of the axes to the head reference frame (see its [notebook 4](https://github.com/TheSpatialBrain/IMU-analysis/blob/main/analysis/python/notebooks/4_running_ahrs_filters.ipynb)), and interpolation of saturated samples (`interpolate_saturated()`, added in [TheSpatialBrain/IMU-analysis#13](https://github.com/TheSpatialBrain/IMU-analysis/pull/13); available here once DISSeCT pins a version of IMU-analysis that includes it).
 
 ## Differences from the article
 
