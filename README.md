@@ -10,20 +10,98 @@ This repository is a fork of [rfayat/DISSeCT](https://github.com/rfayat/DISSeCT)
 
 ## Installation
 
-The project is managed with [uv](https://docs.astral.sh/uv/), which installs Python and all dependencies in a virtual environment inside the project folder (`.venv`). Conda is not needed. If uv is not installed yet, follow its [installation instructions](https://docs.astral.sh/uv/getting-started/installation/).
+DISSeCT is installed with [uv](https://docs.astral.sh/uv/), which downloads the right version of Python (3.13) and all the packages into a folder `.venv` inside the project. It does not touch any other Python installation on your computer, and conda is not needed.
+
+**Quick start** (if you already have Git and uv):
 
 ```bash
 git clone https://github.com/TheSpatialBrain/DISSeCT
 cd DISSeCT
 uv sync --extra polar
+uv run jupyter lab
 ```
 
-`uv sync` reads `pyproject.toml`, installs Python 3.14 if needed, and creates `.venv` with the exact package versions recorded in `uv.lock` (identical on Linux, macOS and Windows). The `polar` extra adds the requirements of the polar plots (notebook `05_polar_plot`): [cartopy](https://scitools.org.uk/cartopy/) and [rfayat/angle_visualization](https://github.com/rfayat/angle_visualization). Omit `--extra polar` if you do not need them. Recent versions of cartopy are installed from wheels and do not need a separate installation of GEOS or PROJ.
+The step-by-step instructions below assume no prior experience. They take about 10 minutes, plus the downloads: DISSeCT with its example data (about 170 MB, 380 MB on disk) and the packages (about 900 MB on disk).
 
-To run the example notebooks, either:
+### 1. Open a terminal
 
-- start Jupyter from the project: `uv run jupyter lab`;
-- or open the notebooks in VS Code or Positron and select the interpreter of the project's `.venv`.
+All the commands below are typed in a terminal, one line at a time, pressing Enter after each.
+
+- **Windows**: open the Start menu, type `PowerShell` and open **Windows PowerShell**.
+- **macOS**: open **Terminal** (in Applications > Utilities, or search for it with Spotlight, ⌘ + Space).
+
+### 2. Install Git
+
+Git downloads DISSeCT, and uv uses it to download two of DISSeCT's dependencies from GitHub, so it is needed even if you download DISSeCT as a ZIP file. To check whether Git is already installed, type `git --version`: if it prints a version number, go to step 3.
+
+- **Windows**: download and run the installer from [git-scm.com](https://git-scm.com/download/win), keeping the default options. Alternatively, type `winget install --id Git.Git -e`.
+- **macOS**: type `git --version`. If Git is missing, macOS offers to install the *command line developer tools*, which include Git: click **Install** and wait for the end of the installation.
+
+Then **close the terminal and open a new one**, so that it finds Git.
+
+### 3. Install uv
+
+- **Windows** (in PowerShell):
+  ```powershell
+  powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+  ```
+  Alternatively: `winget install --id=astral-sh.uv -e`.
+- **macOS**:
+  ```bash
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  ```
+  Alternatively, with [Homebrew](https://brew.sh): `brew install uv`.
+
+Then **close the terminal and open a new one**, and check that `uv --version` prints a version number. See uv's [installation page](https://docs.astral.sh/uv/getting-started/installation/) for other options.
+
+### 4. Download DISSeCT
+
+Go to the folder where you want to put DISSeCT (here, your Documents folder), then download it:
+
+```bash
+cd ~/Documents
+git clone https://github.com/TheSpatialBrain/DISSeCT
+cd DISSeCT
+```
+
+This creates a folder `DISSeCT` with the code, the example notebooks and the example data. The last line moves into it: run all the following commands from this folder.
+
+### 5. Install Python and the dependencies
+
+```bash
+uv sync --extra polar
+```
+
+The first time, uv downloads Python 3.13 if needed and all the packages, which takes a few minutes; it then prints the list of installed packages. The packages and their versions are recorded in `uv.lock`, so everyone gets the same versions, on Windows, macOS and Linux. Running `uv sync` again later only installs what changed.
+
+The `polar` extra adds the packages needed for the polar plots of notebook `05_polar_plot` ([cartopy](https://scitools.org.uk/cartopy/) and [rfayat/angle_visualization](https://github.com/rfayat/angle_visualization)). Use `uv sync` alone if you do not need them.
+
+### 6. Open the example notebooks
+
+The notebooks are in the folder `notebooks`, numbered in the order of the pipeline (`00_preprocessing` to `05_polar_plot`). Either:
+
+- **With JupyterLab**, from the `DISSeCT` folder:
+  ```bash
+  uv run jupyter lab
+  ```
+  JupyterLab opens in your web browser. Open the folder `notebooks`, then a notebook. To stop JupyterLab, go back to the terminal and press Ctrl + C.
+- **With [Positron](https://positron.posit.co) or [VS Code](https://code.visualstudio.com)** (with its Python and Jupyter extensions): open the `DISSeCT` folder (File > Open Folder), open a notebook, and choose the Python interpreter of the project, in `DISSeCT/.venv`, as the notebook's kernel (*Select Kernel* or the interpreter menu, top right).
+
+### Updating DISSeCT
+
+From the `DISSeCT` folder:
+
+```bash
+git pull
+uv sync --extra polar
+```
+
+### Troubleshooting
+
+- **`git` or `uv` is "not recognized" or "command not found"**: close the terminal and open a new one after installing them. On Windows, if it persists, restart the computer.
+- **The notebook cannot import `dissect`, or its kernel is not the project's**: the notebook runs with another Python. Select the interpreter in `DISSeCT/.venv` (step 6), or start JupyterLab with `uv run jupyter lab` from the `DISSeCT` folder.
+- **`uv sync` tries to compile a package ("Building ...") and fails**: this happens on computers for which some packages are not provided pre-built. In particular, Macs with an Intel processor are not supported: the attitude filter uses Numba, which no longer provides packages for them, and compiling it is out of reach. Use a Mac with Apple silicon (M1 or later), a Windows PC or Linux.
+- **Memory**: the example notebooks need about 2 GB of free memory (notebook `02_features`, for the whole example recording).
 
 ### Attitude estimate
 
