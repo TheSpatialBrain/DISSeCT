@@ -64,6 +64,7 @@ def kernelcpd_parallel(X, pen, n_points_chunk=10000, kernel="linear",
                              n_points_chunk=1000, n_jobs=-1))
 
     """
+    X = np.asarray(X)  # np.split does not keep pandas objects (pandas >= 3)
     # Use the same value for the bandwith of the Gaussian kernel if needed
     if kernel == "rbf" and (params is None or params.get("gamma") is None):
         params = {"gamma": approximate_gamma(X)}
