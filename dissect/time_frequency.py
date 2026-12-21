@@ -12,11 +12,12 @@ from ssqueezepy import cwt
 from dissect.data_loading import COL_GYR, COL_ACC_R, SR
 from dissect.utils import split_and_map
 from ssqueezepy.ssqueezing import _ssq_freqrange as get_freqrange
+from ssqueezepy.utils import process_scales
 import numpy as np
 import pandas as pd
 
 
-def compute_cwt(x, wavelet="morlet", sr=300., nv=20):
+def compute_cwt(x, wavelet="morlet", sr=300., nv=20, fmin=None, fmax=None):
     """Compute the continuous wavelet transform of a 1D signal with logarithmically-spaced frequencies.
     
     This is simply a wrapper for functions available in ssqueezepy.
@@ -34,6 +35,11 @@ def compute_cwt(x, wavelet="morlet", sr=300., nv=20):
     
     nv: int (default: 20)
         Number of voices (wavelets per octave).
+
+    fmin, fmax: floats or None (default: None)
+        If given, only the wavelets with frequency f in [fmin, fmax[ are
+        computed, which saves memory and time. Their coefficients are the
+        same as those of the full transform.
         
     Returns
     -------
@@ -44,14 +50,26 @@ def compute_cwt(x, wavelet="morlet", sr=300., nv=20):
         The frequencies associated with columns of W.
 
     """
-    # Wavelet transform
-    W, scales = cwt(x, wavelet=wavelet, fs=sr,  nv=nv, scales="log")
+    # Logarithmically-spaced scales (ascending), as used by cwt(scales="log")
+    scales = process_scales("log", len(x), wavelet, nv=nv)
     fm, fM = get_freqrange("peak", 1 / sr, len(x), wavelet, scales, True)
-    
+
+    # Frequencies, ascending: f[k] corresponds to scales[::-1][k]
     na = len(scales)
     f = fm * np.power(fM / fm, np.arange(na)/(na - 1))
-    
-    return W[::-1, :].T, f
+
+    # Select the wavelets in [fmin, fmax[
+    is_selected = np.ones(na, dtype=bool)
+    if fmin is not None:
+        is_selected &= f >= fmin
+    if fmax is not None:
+        is_selected &= f < fmax
+    scales_selected = scales.ravel()[::-1][is_selected][::-1]  # ascending
+
+    # Wavelet transform
+    W, _ = cwt(x, wavelet=wavelet, fs=sr, nv=nv, scales=scales_selected)
+
+    return W[::-1, :].T, f[is_selected]
 
 
 def get_linearly_spaced_cwt(x, fmin=2.5, fmax=20, nbins=7, **kwargs):
@@ -86,8 +104,10 @@ def get_linearly_spaced_cwt(x, fmin=2.5, fmax=20, nbins=7, **kwargs):
     else:
         raise ValueError("Input must be pd.Series or 1d array.")
     
-    W, f = compute_cwt(x, **kwargs)
+    # Only compute the wavelets within [fmin, fmax[
+    W, f = compute_cwt(x, fmin=fmin, fmax=fmax, **kwargs)
     W_abs = np.abs(W)
+    del W
     
     bins = np.linspace(fmin, fmax, nbins + 1)    
     out = pd.DataFrame(index=index)
