@@ -21,7 +21,7 @@ dependencies = [
     "scipy>=1.10",
     "seaborn>=0.12",
     "ssqueezepy>=0.6.4",
-    "umap-learn>=0.5.4",
+    "umap-learn>=0.6",
 ]
 
 [project.optional-dependencies]
