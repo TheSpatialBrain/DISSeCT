@@ -806,7 +806,7 @@ requires-dist = [
     { name = "angle-visualization", marker = "extra == 'polar'", git = "https://github.com/rfayat/angle_visualization?rev=a4f48c99c2c52d6c8bccce85f45c983dfdcde542" },
     { name = "cartopy", marker = "extra == 'polar'", specifier = ">=0.23" },
     { name = "distinctipy", specifier = ">=1.2.2" },
-    { name = "imu-analysis-python", git = "https://github.com/TheSpatialBrain/IMU-analysis?subdirectory=analysis%2Fpython&rev=acf1171e22404627f3b74e5bc01b68ecfbec7cdf" },
+    { name = "imu-analysis-python", git = "https://github.com/TheSpatialBrain/IMU-analysis?subdirectory=analysis%2Fpython&rev=44c750ffd6e77386d0074982ad3291bb718d3253" },
     { name = "joblib", specifier = ">=1.2" },
     { name = "matplotlib", specifier = ">=3.8.4" },
     { name = "numpy", specifier = ">=2.0" },
@@ -1005,7 +1005,7 @@ wheels = [
 [[package]]
 name = "imu-analysis-python"
 version = "0.1.0"
-source = { git = "https://github.com/TheSpatialBrain/IMU-analysis?subdirectory=analysis%2Fpython&rev=acf1171e22404627f3b74e5bc01b68ecfbec7cdf#acf1171e22404627f3b74e5bc01b68ecfbec7cdf" }
+source = { git = "https://github.com/TheSpatialBrain/IMU-analysis?subdirectory=analysis%2Fpython&rev=44c750ffd6e77386d0074982ad3291bb718d3253#44c750ffd6e77386d0074982ad3291bb718d3253" }
 dependencies = [
     { name = "matplotlib" },
     { name = "numba" },
