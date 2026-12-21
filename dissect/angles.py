@@ -6,15 +6,7 @@ Parts of the code are from the companion code for FAYAT et al. 2021:
 import numpy as np
 from scipy.spatial.transform import Rotation as R
 import scipy
-
-try:
-    from ahrs_cython.filters import EKF
-except (ModuleNotFoundError, ImportError):
-    print("Could not find module ahrs_cython.\n"
-          "Falling back on the pure Python implementation of the ahrs module (much slower).\n"
-          "For computational efficiency you can follow the instructions at:\n"
-          "https://github.com/rfayat/AHRS_cython\n")
-    from ahrs.filters import EKF
+from imu_analysis.ahrs import ekf
 
 
 def get_angle(u, v, degrees=True):
@@ -33,8 +25,12 @@ def compute_quaternion_sensor2earth(gyr, acc, sr=300.):
     """Compute attitude from inertial data, return them with order xyzw.
     
     We use here the best set of hyperparameters for the EKF filter, as
-    discussed in FAYAT et al., 2021.
-    
+    discussed in FAYAT et al., 2021. The filter is the Numba port of the EKF
+    of the `ahrs` package (version 0.4.0) from IMU-analysis
+    (https://github.com/TheSpatialBrain/IMU-analysis), with the NED frame:
+    its gravity reference (0, 0, 1) matches the accelerometer of a level
+    head at rest, which reads +1 g along z.
+
     gyr: array (n_samples, 3)
         The gyroscope measurements, in degrees per s.
         
@@ -45,12 +41,13 @@ def compute_quaternion_sensor2earth(gyr, acc, sr=300.):
         The sampling rate of the IMU recording.
 
     """
-    f = EKF(gyr=np.radians(gyr), acc=acc,
-            frame="ENU",
+    Q = ekf(np.radians(gyr), acc,
             frequency=sr,
+            frame="NED",
             var_acc=2e-3,
             var_gyr=.75)
-    return f.Q[:, [1, 2, 3, 0]]
+    # ekf returns (w, x, y, z): reorder to scipy's (x, y, z, w)
+    return Q[:, [1, 2, 3, 0]]
 
 
 def get_gravitational_acc(q_sensor2earth):
