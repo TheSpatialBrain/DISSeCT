@@ -147,6 +147,11 @@ def number_crossing_m(x, m=0.):
     Counts the changes of sign of x - m. Samples equal to m are skipped, so
     that a passage through m (e.g. 1, 0, -1) counts as one crossing and a
     touch (e.g. 1, 0, 1) as none, in both directions.
+
+    N.B. The features of Fayat et al. (2025) counted a passage through exactly
+    m upwards but not downwards. The gyroscope data being quantized, it is
+    often exactly 0: the gyroscope zero-crossing features computed here differ
+    from the article's in a few percent of the segments (by a few crossings).
     """
     sign = np.sign(np.asarray(x) - m)
     sign = sign[sign != 0]

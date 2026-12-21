@@ -543,7 +543,7 @@ requires-dist = [
     { name = "scipy", specifier = ">=1.10" },
     { name = "seaborn", specifier = ">=0.12" },
     { name = "ssqueezepy", specifier = ">=0.6.4" },
-    { name = "umap-learn", specifier = ">=0.5.4" },
+    { name = "umap-learn", specifier = ">=0.6" },
 ]
 provides-extras = ["polar"]
 

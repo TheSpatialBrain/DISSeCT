@@ -29,17 +29,23 @@ def randindex_adjusted(bkps1, bkps2):
     return adjusted_rand_score(label1, label2)
 
 
-def approximate_gamma(X, n_max=10000):
+def approximate_gamma(X, n_max=10000, random_state=0):
     """Approximate the median heuristic for rbf kernel by downsampling X.
 
     cf code from ruptures.costs.costrbf
+
+    If X has more than n_max samples, the median is computed on n_max samples
+    drawn at random. random_state (int, numpy Generator or None) seeds that
+    draw: with the default (0) the result is the same at every call; None
+    gives a different subsample, hence a slightly different gamma, each time.
     """
     if X.ndim == 1:
         X = X.reshape(-1, 1)
     n = len(X)
     # Keep only maximum n_max points
     if n > n_max:
-        idx_selected = np.random.choice(np.arange(n), n_max, replace=False)
+        rng = np.random.default_rng(random_state)
+        idx_selected = rng.choice(n, n_max, replace=False)
         X = X[idx_selected]
     # Compute the invert median heuristic for the rbf bandwidth parameter
     K = pdist(X, metric="sqeuclidean")
@@ -54,8 +60,11 @@ def kernelcpd(X, pen, kernel="linear", min_size=2, params=None):
 
 
 def kernelcpd_parallel(X, pen, n_points_chunk=10000, kernel="linear",
-                       min_size=2, params=None, n_jobs=-1):
+                       min_size=2, params=None, n_jobs=-1, random_state=0):
     """Compute kernel CPD in a parallel fashion using chunks of X.
+
+    With the rbf kernel and no gamma in params, gamma is estimated with
+    approximate_gamma(X, random_state=random_state).
 
     Example:
     -------
@@ -67,7 +76,7 @@ def kernelcpd_parallel(X, pen, n_points_chunk=10000, kernel="linear",
     X = np.asarray(X)  # np.split does not keep pandas objects (pandas >= 3)
     # Use the same value for the bandwith of the Gaussian kernel if needed
     if kernel == "rbf" and (params is None or params.get("gamma") is None):
-        params = {"gamma": approximate_gamma(X)}
+        params = {"gamma": approximate_gamma(X, random_state=random_state)}
     # Perform CPD on chunks with max length n_points_chunk
     X_split = np.split(X, np.arange(n_points_chunk, len(X), n_points_chunk))
     kw = dict(pen=pen, kernel=kernel, min_size=min_size, params=params)
