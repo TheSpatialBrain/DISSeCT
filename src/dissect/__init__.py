@@ -3,9 +3,10 @@
 Companion code for Fayat et al., PLoS Biology (2025). The pipeline, as in the
 example notebooks (notebooks/00 to 05):
 
-1. Preprocessing (`dissect.angles`): attitude of the head from the IMU
-   (`compute_quaternion_sensor2earth`), then its gravitational and
-   non-gravitational acceleration (`get_gravitational_acc`).
+1. Attitude estimation, with the AHRS filters of IMU-analysis
+   (`imu_analysis.ahrs.ekf`, `gravity_in_sensor_frame`): attitude of the head
+   from the IMU, then its gravitational and non-gravitational acceleration
+   (notebook 00).
 2. Segmentation (`dissect.changepoint_detection`): kernel change point
    detection (`kernelcpd_parallel`).
 3. Features of each segment (`dissect.imu_feature_extraction`,
@@ -13,9 +14,10 @@ example notebooks (notebooks/00 to 05):
    (`dissect.time_frequency`, `compute_feature_cwt`).
 4. Clustering of the segments: with scikit-learn, see notebook 03.
 
-Plotting helpers are in `dissect.plotting_helpers` (polar plots need the
-`polar` extra) and `dissect.skeleton` (3D pose), and the default column names
-in `dissect.data_loading`.
+Angles and heading derived from the attitude are in `dissect.angles`,
+plotting helpers in `dissect.plotting_helpers` (polar plots need the `polar`
+extra) and `dissect.skeleton` (3D pose), and the default column names in
+`dissect.data_loading`.
 
 The main functions are available directly, e.g. `dissect.compute_feature_all`.
 Modules are only loaded when first used, so that `import dissect` stays fast.
@@ -42,8 +44,7 @@ _SUBMODULES = [
 
 # Main functions, by module
 _FUNCTIONS = {
-    "angles": ["compute_quaternion_sensor2earth", "get_gravitational_acc",
-               "get_azimuth_estimate", "get_angle"],
+    "angles": ["get_azimuth_estimate", "get_angle"],
     "changepoint_detection": ["kernelcpd_parallel", "approximate_gamma",
                               "chpt_to_label"],
     "imu_feature_extraction": ["compute_feature_all"],

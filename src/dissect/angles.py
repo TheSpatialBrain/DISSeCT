@@ -1,12 +1,13 @@
 """A few helper functions for processing angles.
 
+The attitude itself is estimated with the AHRS filters of IMU-analysis
+(`imu_analysis.ahrs`), see notebooks/00_attitude_estimation.ipynb.
+
 Parts of the code are from the companion code for FAYAT et al. 2021:
     https://github.com/rfayat/sensors_IMU_head_tilt_rodents
 """
 import numpy as np
 from scipy.spatial.transform import Rotation as R
-import scipy
-from imu_analysis.ahrs import ekf
 
 
 def get_angle(u, v, degrees=True):
@@ -22,41 +23,8 @@ def get_angle(u, v, degrees=True):
         return np.arccos(dot_normalized)
 
 
-def compute_quaternion_sensor2earth(gyr, acc, sr=300.):
-    """Compute attitude from inertial data, return them with order xyzw.
-    
-    We use here the best set of hyperparameters for the EKF filter, as
-    discussed in FAYAT et al., 2021. The filter is the Numba port of the EKF
-    of the `ahrs` package (version 0.4.0) from IMU-analysis
-    (https://github.com/TheSpatialBrain/IMU-analysis), with the NED frame:
-    its gravity reference (0, 0, 1) matches the accelerometer of a level
-    head at rest, which reads +1 g along z.
-
-    gyr: array (n_samples, 3)
-        The gyroscope measurements, in degrees per s.
-        
-    acc: array (n_samples, 3)
-        The accelerometer measurement, in g.
-        
-    sr: float, default=300Hz
-        The sampling rate of the IMU recording.
-
-    """
-    Q = ekf(np.radians(gyr), acc,
-            frequency=sr,
-            frame="NED",
-            var_acc=2e-3,
-            var_gyr=.75)
-    # ekf returns (w, x, y, z): reorder to scipy's (x, y, z, w)
-    return Q[:, [1, 2, 3, 0]]
 
 
-def get_gravitational_acc(q_sensor2earth):
-    "Estimate gravitational acc in the head ref frame AHRS quaternions."
-    r_sensor2earth = R.from_quat(q_sensor2earth)
-    r_earth2sensor = r_sensor2earth.inv()
-    z_earth = np.array([0., 0., 1.])
-    return r_earth2sensor.apply(z_earth)
 
 
 def get_rot_align_azimuth(u, v):
@@ -84,25 +52,3 @@ def get_azimuth_estimate(q_sensor2earth, first_sample_azimuth_zero=False):
         azimuth = rot.apply(azimuth)
 
     return azimuth
-
-
-def interpolate_saturated(X, threshold=999):
-    """Interpolate values of each column > threshold or < -threshold.
-
-    We suppose here that the samples are obtained using a constant sampling
-    rate. X is not modified. The first and last samples must not be saturated
-    (no extrapolation).
-    """
-    X = np.array(X, dtype=float)  # copy, so that the input is not modified
-    # Interpolate saturated gyroscope values
-    is_saturated = (X > threshold) | (X < -threshold)
-    X[is_saturated] = np.nan
-    X_new = np.zeros_like(X)
-    t = np.arange(len(X))  # used as x values for the interpolation
-    for i, x in enumerate(X.T):
-        is_nan = np.isnan(x)
-        interp = scipy.interpolate.interp1d(t[~is_nan],
-                                            x[~is_nan],
-                                            kind="cubic")
-        X_new[:, i] = interp(t)
-    return X_new
