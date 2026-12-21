@@ -85,11 +85,13 @@ def compute_corr(X, columns=None):
 @handle_col_names
 def compute_autoregressive_coef(X, columns=None, fit_intercept=True, robust=False, **kwargs):
     """Coefficients for an AR model with lag 1.
-    
-    Returns the coefficient (elements of A) of a linear model with form:
-        X_{t+1} = X_{t} + A.X_{t}
-        
-    DO NOT USE as features directly, useful for the singular values of the matrix ? 
+
+    Returns the coefficients (elements of A) of a linear model with form:
+        X_{t+1} = A.X_{t} + b
+    with `AR_{c1}_{c2}` the coefficient A[i, j] of column c2 in the
+    prediction of column c1.
+
+    DO NOT USE as features directly, useful for the singular values of the matrix ?
     """
     if robust:  # We need one regressor per dimension (only 1-D regression is supported)
         # N.B. Maybe not a good idea because we fit different intercepts
@@ -98,7 +100,8 @@ def compute_autoregressive_coef(X, columns=None, fit_intercept=True, robust=Fals
             lr = HuberRegressor(fit_intercept=fit_intercept,
                                 **kwargs).fit(X[:-1], x[1:])
             coef.append(lr.coef_)
-        coef = np.vstack(coef).T
+        # Row i: prediction of column i, as LinearRegression.coef_
+        coef = np.vstack(coef)
 
     else:
         lr = LinearRegression(fit_intercept=fit_intercept).fit(X[:-1], X[1:])
@@ -139,10 +142,15 @@ def compute_basic_features(X, columns=None, compute_quartiles=True, compute_high
 
 
 def number_crossing_m(x, m=0.):
-    "Number of crossing of value m by the 1D array x."
-    is_crossing_up = (x[:-1] <= m) & (x[1:] > m)
-    is_crossing_down = (x[:-1] > m) & (x[1:] < m)
-    return is_crossing_up.sum() + is_crossing_down.sum()
+    """Number of crossing of value m by the 1D array x.
+
+    Counts the changes of sign of x - m. Samples equal to m are skipped, so
+    that a passage through m (e.g. 1, 0, -1) counts as one crossing and a
+    touch (e.g. 1, 0, 1) as none, in both directions.
+    """
+    sign = np.sign(np.asarray(x) - m)
+    sign = sign[sign != 0]
+    return int(np.count_nonzero(sign[1:] != sign[:-1]))
 
 
 @reshape_input_2D
@@ -235,10 +243,10 @@ def compute_imu_features_basic(imu, sr=SR, col_acc_G=COL_ACC_G,
                                                  compute_quartiles=True,
                                                  compute_higher_moments=False)
 
-    # ts features on the gyroscope, acc_G and acc_R and the gyr and accR gradients
+    # ts features on the gyroscope, acc_R and acc_G
     ts_features = compute_ts_features(imu[col_gyr + col_acc_R + col_acc_G])
     # Correlation coefficients
-    corr_all = compute_corr(imu[COL_ACC_R + COL_GYR])
+    corr_all = compute_corr(imu[col_acc_R + col_gyr])
 
     return {
         "duration": duration,
@@ -269,19 +277,29 @@ def compute_imu_features_attitude(imu, sr=SR, col_acc_G=COL_ACC_G,
     }
 
 
-def compute_feature_all(imu, chpt, **kwargs):
-    "Compute all features on windows of inertial data."
+def compute_feature_all(imu, chpt, sr=SR, col_acc_G=COL_ACC_G, col_gyr=COL_GYR,
+                        col_acc_R=COL_ACC_R, col_quat=COL_QUAT):
+    """Compute all features on windows of inertial data.
+
+    `chpt` contains the end index (exclusive) of each window, the last one
+    being `len(imu)`, as returned by the changepoint detection.
+    """
+    if chpt[-1] != len(imu):
+        raise ValueError("The last changepoint must be len(imu).")
     X_basic = split_and_map(
         imu,
         chpt[:-1],
-        lambda x: compute_imu_features_basic(x, **kwargs),
+        lambda x: compute_imu_features_basic(x, sr=sr, col_acc_G=col_acc_G,
+                                             col_gyr=col_gyr, col_acc_R=col_acc_R),
         n_jobs=None
     )
     X_basic = pd.DataFrame(X_basic)
 
-    X_attitude = split_and_map(imu,
-                               chpt[:-1],
-                               lambda x: compute_imu_features_attitude(x, **kwargs)
+    X_attitude = split_and_map(
+        imu,
+        chpt[:-1],
+        lambda x: compute_imu_features_attitude(x, sr=sr, col_acc_G=col_acc_G,
+                                                col_gyr=col_gyr, col_quat=col_quat),
     )
     X_attitude = pd.DataFrame(X_attitude)
 
