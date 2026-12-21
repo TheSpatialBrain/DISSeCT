@@ -10,7 +10,7 @@ One recording of 39 minutes (session `20211222_AM-RF011-00`).
 
 | File | Content | Shape |
 |---|---|---|
-| `example_imu.pickle` | Head-mounted IMU, sampled at 300 Hz and preprocessed as in `00_preprocessing.ipynb`: accelerometer (`ax`, `ay`, `az`, in g), gyroscope (`gx`, `gy`, `gz`, in °/s), attitude quaternions of the article (`qx`, `qy`, `qz`, `qw`), gravitational acceleration (`ax_G`, …) and non-gravitational acceleration (`ax_R`, …). The index (`counter`) is the IMU sample counter. | 700,418 × 16 |
+| `example_imu.pickle` | Head-mounted IMU, sampled at 300 Hz and processed as in `00_attitude_estimation.ipynb`: accelerometer (`ax`, `ay`, `az`, in g), gyroscope (`gx`, `gy`, `gz`, in °/s), attitude quaternions of the article (`qx`, `qy`, `qz`, `qw`), gravitational acceleration (`ax_G`, …) and non-gravitational acceleration (`ax_R`, …). The index (`counter`) is the IMU sample counter. | 700,418 × 16 |
 | `example_chpt.pickle` | Segmentation of the article: start (`iloc_start`) and end (`iloc_end`, excluded) of each segment, as row positions in `example_imu.pickle`. See `01_changepoint.ipynb` for how it is computed and why the notebook does not reproduce it exactly. | 3,294 × 2 |
 | `example_pose.pickle` | 3D pose estimate (anipose), one row per video frame: `x`, `y`, `z` coordinates of 12 body parts (`snout_x`, …), video chunk (`chunk`) and frame number in the chunk (`fnum`). The index is the IMU sample counter of each frame, as in `example_imu.pickle`. | 66,658 × 38 |
 
