@@ -13,7 +13,8 @@ def get_angle(u, v, degrees=True):
     "Return the angle between two vectors or two sets of vectors."
     dot = np.multiply(u, v).sum(axis=-1)
     u_norm, v_norm = np.linalg.norm(u, axis=-1), np.linalg.norm(v, axis=-1)
-    dot_normalized = dot / (u_norm * v_norm)
+    # Clip: rounding can push the normalized dot product slightly beyond +-1
+    dot_normalized = np.clip(dot / (u_norm * v_norm), -1., 1.)
     # Compute the arc-cosine of the normalized dot product
     if degrees:
         return np.degrees(np.arccos(dot_normalized))
@@ -89,8 +90,9 @@ def interpolate_saturated(X, threshold=999):
     """Interpolate values of each column > threshold or < -threshold.
 
     We suppose here that the samples are obtained using a constant sampling
-    rate.
+    rate. X is not modified.
     """
+    X = np.array(X, dtype=float)  # copy, so that the input is not modified
     # Interpolate saturated gyroscope values
     is_saturated = (X > threshold) | (X < -threshold)
     X[is_saturated] = np.nan
@@ -103,17 +105,3 @@ def interpolate_saturated(X, threshold=999):
                                             kind="cubic")
         X_new[:, i] = interp(t)
     return X_new
-
-
-def get_azimuth_estimate(q_sensor2earth, first_sample_azimuth_zero=False):
-    "Azimuth estimate from AHRS quaternions."
-    r_sensor2earth = R.from_quat(q_sensor2earth)
-    x_sensor = np.array([1., 0., 0.])
-    azimuth = r_sensor2earth.apply(x_sensor)
-    
-    # Align the first sample with the x axis
-    if first_sample_azimuth_zero:
-        rot = get_rot_align_azimuth(np.array([1., 0., 0.]), azimuth[0])
-        azimuth = rot.apply(azimuth)
-    
-    return azimuth
