@@ -41,7 +41,7 @@ default-groups = ["notebooks", "dev"]
 
 [tool.uv.sources]
 # Attitude filters (Numba EKF), from the Python package of IMU-analysis
-imu-analysis-python = { git = "https://github.com/TheSpatialBrain/IMU-analysis", subdirectory = "analysis/python", rev = "92f6305c4d093148789e7c795d737c353b150f37" }
+imu-analysis-python = { git = "https://github.com/TheSpatialBrain/IMU-analysis", subdirectory = "analysis/python", rev = "10d83a183281a279aece9efeb5703c602fac6644" }
 angle_visualization = { git = "https://github.com/rfayat/angle_visualization", rev = "a4f48c99c2c52d6c8bccce85f45c983dfdcde542" }
 
 [build-system]
