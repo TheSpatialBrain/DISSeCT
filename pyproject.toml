@@ -7,18 +7,17 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Romain Fayat", email = "r.fayat@gmail.com" }]
 maintainers = [{ name = "Guillaume Dugué", email = "guillaume.dugue@cnrs.fr" }]
-# imu-analysis-python (attitude filters) requires Python 3.14
-requires-python = ">=3.14"
+requires-python = ">=3.11"
 dependencies = [
     "distinctipy>=1.2.2",
     "imu-analysis-python",
     "joblib>=1.2",
-    "matplotlib>=3.7",
-    "numpy>=1.24",
-    "pandas>=2.0",
-    "ruptures>=1.1.8",
-    "scikit-learn>=1.2",
-    "scipy>=1.10",
+    "matplotlib>=3.8.4",
+    "numpy>=2.0",
+    "pandas>=2.2.2",
+    "ruptures>=1.1.9",
+    "scikit-learn>=1.6",
+    "scipy>=1.13",
     "seaborn>=0.12",
     "ssqueezepy>=0.6.4",
     "umap-learn>=0.6",
@@ -28,7 +27,7 @@ dependencies = [
 # 2D projections of 3D trajectories on the unit sphere (notebook 05)
 polar = [
     "angle_visualization",
-    "cartopy>=0.22",
+    "cartopy>=0.23",
     "numpy-quaternion>=2023",
 ]
 
@@ -41,7 +40,7 @@ default-groups = ["notebooks", "dev"]
 
 [tool.uv.sources]
 # Attitude filters (Numba EKF), from the Python package of IMU-analysis
-imu-analysis-python = { git = "https://github.com/TheSpatialBrain/IMU-analysis", subdirectory = "analysis/python", rev = "10d83a183281a279aece9efeb5703c602fac6644" }
+imu-analysis-python = { git = "https://github.com/TheSpatialBrain/IMU-analysis", subdirectory = "analysis/python", rev = "04fe75d21db3503bd592e4bc8ca8a009efc10b5d" }
 angle_visualization = { git = "https://github.com/rfayat/angle_visualization", rev = "a4f48c99c2c52d6c8bccce85f45c983dfdcde542" }
 
 [build-system]
