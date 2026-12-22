@@ -11,7 +11,8 @@ example notebooks (notebooks/00 to 05):
    detection (`kernelcpd_parallel`).
 3. Features of each segment (`dissect.imu_feature_extraction`,
    `compute_feature_all`) and time-frequency features
-   (`dissect.time_frequency`, `compute_feature_cwt`).
+   (`dissect.time_frequency`, `compute_feature_cwt`: the wavelet transform of
+   the article).
 4. Clustering of the segments: with scikit-learn, see notebook 03.
 
 General functions for IMU data come from IMU-analysis (`imu_analysis`):

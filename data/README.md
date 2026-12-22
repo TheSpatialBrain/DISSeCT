@@ -20,7 +20,7 @@ For 32 recordings of 4 rats (44,322 segments). Each segment is identified by its
 
 | File | Content | Shape |
 |---|---|---|
-| `features.parquet` | Features of each segment, used by `03_clustering.ipynb`: 198 features as computed by `compute_feature_all` (`02_features.ipynb`), and 42 time-frequency features computed with an R implementation of the wavelet transform (named `gx-2.5-5.0`, …; `compute_feature_cwt` gives different values, see the main README). | 44,322 × 240 |
+| `features.parquet` | Features of each segment, used by `03_clustering.ipynb`: 198 features as computed by `compute_feature_all` (`02_features.ipynb`), and 42 time-frequency features computed with the R package WaveletComp (named `gx-2.5-5.0`, …), which `compute_feature_cwt` reproduces. | 44,322 × 240 |
 | `summary_table.parquet` | Clustering of the article: probability of each of the 48 clusters (`00` to `47`), outlier flag (`is_outlier`), cluster (`cluster`) and UMAP coordinates (`umap1`, `umap2`). | 44,322 × 52 |
 
 ## Your own data
