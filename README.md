@@ -4,11 +4,13 @@
 
 Python implementation of DISSeCT ("Decomposition of Inertial Sequences by Segmentation and Clustering in Tandem").
 
+> **Prefer R?** [DISSeCT-imu-R](https://github.com/TheSpatialBrain/DISSeCT-imu-R) implements the same pipeline as an R package, `dissect`, with the same example data and one walkthrough per notebook of this repository.
+
 Companion code for [Fayat et al., PLoS Biol 2025](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3003431). If you use parts of this code in a scientific publication, please be kind enough to include a citation of the original paper.
 
 The data set that goes with the article is publicly available on EBRAINS: [10.25493/8ATR-V87](https://search.kg.ebrains.eu/instances/07cc3f2e-a924-4054-afa2-c3ca85c6f195).
 
-This repository is a fork of [rfayat/DISSeCT](https://github.com/rfayat/DISSeCT), written by Romain Fayat, and is maintained by [TheSpatialBrain](https://github.com/TheSpatialBrain). An R implementation, with the same pipeline and the same example data, is in [DISSeCT-imu-R](https://github.com/TheSpatialBrain/DISSeCT-imu-R).
+This repository is a fork of [rfayat/DISSeCT](https://github.com/rfayat/DISSeCT), written by Romain Fayat, and is maintained by [TheSpatialBrain](https://github.com/TheSpatialBrain).
 
 ## Installation
 
