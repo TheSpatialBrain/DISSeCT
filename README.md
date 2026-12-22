@@ -17,13 +17,13 @@ DISSeCT is installed with [uv](https://docs.astral.sh/uv/), which downloads the 
 **Quick start** (if you already have Git and uv):
 
 ```bash
-git clone https://github.com/TheSpatialBrain/DISSeCT-imu-python
+git clone --depth 1 https://github.com/TheSpatialBrain/DISSeCT-imu-python
 cd DISSeCT-imu-python
 uv sync
 uv run jupyter lab
 ```
 
-The step-by-step instructions below assume no prior experience. They take about 10 minutes, plus the downloads: DISSeCT with its example data (about 170 MB, 380 MB on disk) and the packages (about 900 MB on disk).
+The step-by-step instructions below assume no prior experience. They take about 10 minutes, plus the downloads: DISSeCT with its example data (about 190 MB, 380 MB on disk) and the packages (about 900 MB on disk).
 
 ### 1. Open a terminal
 
@@ -62,11 +62,13 @@ Go to the folder where you want to put DISSeCT (here, your Documents folder), th
 
 ```bash
 cd ~/Documents
-git clone https://github.com/TheSpatialBrain/DISSeCT-imu-python
+git clone --depth 1 https://github.com/TheSpatialBrain/DISSeCT-imu-python
 cd DISSeCT-imu-python
 ```
 
 This creates a folder `DISSeCT-imu-python` with the code, the example notebooks and the example data (described in [`data/README.md`](data/README.md)). The last line moves into it: run all the following commands from this folder.
+
+`--depth 1` downloads only the current version of the files, not the whole history of the repository (which also holds earlier versions of the example data): this halves the download. `git pull` works as usual afterwards.
 
 ### 5. Install Python and the dependencies
 
