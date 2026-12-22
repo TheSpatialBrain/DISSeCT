@@ -23,14 +23,6 @@ dependencies = [
     "umap-learn>=0.6",
 ]
 
-[project.optional-dependencies]
-# 2D projections of 3D trajectories on the unit sphere (notebook 05)
-polar = [
-    "angle_visualization",
-    "cartopy>=0.23",
-    "numpy-quaternion>=2023",
-]
-
 [dependency-groups]
 notebooks = ["ipykernel>=6", "ipywidgets>=8", "jupyterlab>=4"]
 dev = ["nbclient>=0.10", "pytest>=8", "ruff>=0.6"]
@@ -39,9 +31,9 @@ dev = ["nbclient>=0.10", "pytest>=8", "ruff>=0.6"]
 default-groups = ["notebooks", "dev"]
 
 [tool.uv.sources]
-# Attitude filters (Numba EKF), from the Python package of IMU-analysis
-imu-analysis-python = { git = "https://github.com/TheSpatialBrain/IMU-analysis", subdirectory = "analysis/python", rev = "44c750ffd6e77386d0074982ad3291bb718d3253" }
-angle_visualization = { git = "https://github.com/rfayat/angle_visualization", rev = "a4f48c99c2c52d6c8bccce85f45c983dfdcde542" }
+# General IMU functions (attitude filters, angles, sphere maps and 3D plots),
+# from the Python package of IMU-analysis
+imu-analysis-python = { git = "https://github.com/TheSpatialBrain/IMU-analysis", subdirectory = "analysis/python", rev = "96a48fb975a23c8ec13750f1ecbb6fafdfb58dca" }
 
 [build-system]
 requires = ["hatchling>=1.27"]

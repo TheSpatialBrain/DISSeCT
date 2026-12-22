@@ -7,7 +7,7 @@ import numpy as np
 import scipy.stats
 from scipy.spatial.transform import Rotation as R
 from dissect.data_loading import COL_ACC_G, COL_GYR, COL_QUAT, COL_ACC_R, SR
-from dissect.angles import get_angle, get_azimuth_estimate
+from imu_analysis.sphere import angle_between, heading_vector
 from sklearn.linear_model import LinearRegression, HuberRegressor
 from dissect.utils import reshape_input_2D, handle_col_names, split_and_map
 
@@ -175,7 +175,7 @@ def compute_tilt_features(X, sr=SR):
     vmf_attitude = extract_vmf_features(X, prepend="attitude_")
 
     # Tilt change between the 1st and last sample
-    tilt_change_angle = get_angle(X[0], X[-1])
+    tilt_change_angle = angle_between(X[0], X[-1])
     tilt_change_speed = tilt_change_angle / duration
 
     return {
@@ -201,7 +201,7 @@ def compute_azimuth_features(X, sr=SR):
     vmf_azimuth = extract_vmf_features(X, prepend="azimuth_")
 
     # Angle between the first and last sample
-    azimuth3d_angle = get_angle(X[0], X[-1])
+    azimuth3d_angle = angle_between(X[0], X[-1])
     azimuth3d_speed = azimuth3d_angle / duration
 
     return {
@@ -269,9 +269,11 @@ def compute_imu_features_basic(imu, sr=SR, col_acc_G=COL_ACC_G,
 def compute_imu_features_attitude(imu, sr=SR, col_acc_G=COL_ACC_G,
                                   col_gyr=COL_GYR, col_quat=COL_QUAT):
     "Compute all imu features derived from AHRS filters."
-    # Azimuth estimate using computed quaternions
-    azimuth3d = get_azimuth_estimate(imu[col_quat].values,
-                                     first_sample_azimuth_zero=True)
+    # Azimuth estimate using computed quaternions: direction of the IMU's x
+    # axis in the Earth frame (heading_vector takes quaternions (w, x, y, z),
+    # DISSeCT stores them in SciPy's order (x, y, z, w))
+    azimuth3d = heading_vector(imu[col_quat].values[:, [3, 0, 1, 2]],
+                               first_sample_azimuth_zero=True)
     # Change of referential using computed quaternions
     gyr_earth = R.from_quat(imu[col_quat].values).apply(imu[col_gyr].values)
 
