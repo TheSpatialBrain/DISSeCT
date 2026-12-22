@@ -1,6 +1,6 @@
 # DISSeCT-imu-python
 
-<img src="pictures/logo2.png" alt="DISSeCT logo" align="right" height="300">
+<img src="pictures/logo.png" alt="DISSeCT-imu-python logo" align="right" height="300">
 
 Python implementation of DISSeCT ("Decomposition of Inertial Sequences by Segmentation and Clustering in Tandem").
 
