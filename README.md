@@ -1,8 +1,8 @@
-# DISSeCT
+# DISSeCT-imu-python
 
 <img src="pictures/logo2.png" alt="DISSeCT logo" align="right" height="300">
 
-DISSeCT stands for "Decomposition of Inertial Sequences by Segmentation and Clustering in Tandem".
+Python implementation of DISSeCT ("Decomposition of Inertial Sequences by Segmentation and Clustering in Tandem").
 
 Companion code for [Fayat et al., PLoS Biol 2025](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3003431). If you use parts of this code in a scientific publication, please be kind enough to include a citation of the original paper.
 
