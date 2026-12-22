@@ -8,7 +8,7 @@ Companion code for [Fayat et al., PLoS Biol 2025](https://journals.plos.org/plos
 
 The data set that goes with the article is publicly available on EBRAINS: [10.25493/8ATR-V87](https://search.kg.ebrains.eu/instances/07cc3f2e-a924-4054-afa2-c3ca85c6f195).
 
-This repository is a fork of [rfayat/DISSeCT](https://github.com/rfayat/DISSeCT), written by Romain Fayat, and is maintained by [TheSpatialBrain](https://github.com/TheSpatialBrain).
+This repository is a fork of [rfayat/DISSeCT](https://github.com/rfayat/DISSeCT), written by Romain Fayat, and is maintained by [TheSpatialBrain](https://github.com/TheSpatialBrain). An R implementation, with the same pipeline and the same example data, is in [DISSeCT-imu-R](https://github.com/TheSpatialBrain/DISSeCT-imu-R).
 
 ## Installation
 
@@ -82,16 +82,16 @@ The first time, uv downloads Python 3.13 if needed and all the packages, which t
 
 The notebooks are in the folder `notebooks`, numbered in the order of the pipeline (`00_attitude_estimation` to `05_polar_plot`). Either:
 
-- **With JupyterLab**, from the `DISSeCT` folder:
+- **With JupyterLab**, from the `DISSeCT-imu-python` folder:
   ```bash
   uv run jupyter lab
   ```
   JupyterLab opens in your web browser. Open the folder `notebooks`, then a notebook. To stop JupyterLab, go back to the terminal and press Ctrl + C.
-- **With [Positron](https://positron.posit.co) or [VS Code](https://code.visualstudio.com)** (with its Python and Jupyter extensions): open the `DISSeCT` folder (File > Open Folder), open a notebook, and choose the Python interpreter of the project, in `DISSeCT/.venv`, as the notebook's kernel (*Select Kernel* or the interpreter menu, top right).
+- **With [Positron](https://positron.posit.co) or [VS Code](https://code.visualstudio.com)** (with its Python and Jupyter extensions): open the `DISSeCT-imu-python` folder (File > Open Folder), open a notebook, and choose the Python interpreter of the project, in `DISSeCT-imu-python/.venv`, as the notebook's kernel (*Select Kernel* or the interpreter menu, top right).
 
 ### Updating DISSeCT
 
-From the `DISSeCT` folder:
+From the `DISSeCT-imu-python` folder:
 
 ```bash
 git pull
@@ -101,7 +101,7 @@ uv sync
 ### Troubleshooting
 
 - **`git` or `uv` is "not recognized" or "command not found"**: close the terminal and open a new one after installing them. On Windows, if it persists, restart the computer.
-- **The notebook cannot import `dissect`, or its kernel is not the project's**: the notebook runs with another Python. Select the interpreter in `DISSeCT/.venv` (step 6), or start JupyterLab with `uv run jupyter lab` from the `DISSeCT` folder.
+- **The notebook cannot import `dissect`, or its kernel is not the project's**: the notebook runs with another Python. Select the interpreter in `DISSeCT-imu-python/.venv` (step 6), or start JupyterLab with `uv run jupyter lab` from the `DISSeCT-imu-python` folder.
 - **`uv sync` tries to compile a package ("Building ...") and fails**: this happens on computers for which some packages are not provided pre-built. In particular, Macs with an Intel processor are not supported: the attitude filter uses Numba, which no longer provides packages for them, and compiling it is out of reach. Use a Mac with Apple silicon (M1 or later), a Windows PC or Linux.
 - **Memory**: the example notebooks need about 2 GB of free memory (notebook `02_features`, for the whole example recording).
 
@@ -117,7 +117,7 @@ IMU-analysis is also where DISSeCT's general functions for 3D directions now liv
 
 The example notebooks run with current versions of the packages, which changes some results slightly compared with Fayat et al. (2025):
 
-- **Attitude estimate**: computed with the EKF of `ahrs` 0.4.0 instead of 0.3.0 (see above). The example data (`data/example_imu.parquet`) keeps the attitude estimates of the article.
+- **Attitude estimate**: computed with the EKF of `ahrs` 0.4.0 instead of 0.3.0 (see above). The example data (`data/example_imu.parquet`) keeps the attitude estimates of the article, which the next notebooks use: `00_attitude_estimation.ipynb` shows how much they differ (the direction of gravity differs by 5.9 degrees in median over its first five minutes).
 - **Segmentation**: `data/example_chpt.parquet` holds the segmentation of the article, used by `02_features.ipynb`. `01_changepoint.ipynb` estimates the bandwidth of the rbf kernel on the example recording (with a fixed random seed), whereas the article used a value computed on another recording, so it finds different change points.
-- **Features**: with the article's segmentation, `02_features.ipynb` reproduces the features of the article for the example recording, except the gyroscope zero crossings (`gx/gy/gz_zerocrossing`), which now count crossings through exactly 0 in both directions (a few percent of the segments differ), and the time-frequency features. These are computed with [ssqueezepy](https://github.com/OverLordGoldDragon/ssqueezepy) instead of an R implementation: on the example recording, they correlate with those of the article (r = 0.86 to 0.90 per feature) but on a different scale (about 1.2 lower in log10 units), and their names differ (`gx_2.5-5.0` here, `gx-2.5-5.0` in `features.pickle`).
+- **Features**: with the article's segmentation, `02_features.ipynb` reproduces the features of the article for the example recording, except the gyroscope zero crossings (`gx/gy/gz_zerocrossing`), which now count crossings through exactly 0 in both directions (a few percent of the segments differ). The time-frequency features are the same as the article's: the article computed them with the R package WaveletComp, and `dissect.time_frequency` implements the same wavelet transform.
 - **Clustering**: `03_clustering.ipynb` clusters the features of the article (`data/features.parquet`). With recent versions of scikit-learn, the Gaussian mixture gives different clusters than in the article for the same random seed (the stored outputs of the article are in `data/summary_table.parquet`); different seeds already give clusterings that differ as much.

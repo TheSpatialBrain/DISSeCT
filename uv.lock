@@ -691,7 +691,6 @@ dependencies = [
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "seaborn" },
-    { name = "ssqueezepy" },
     { name = "umap-learn" },
 ]
 
@@ -720,7 +719,6 @@ requires-dist = [
     { name = "scikit-learn", specifier = ">=1.6" },
     { name = "scipy", specifier = ">=1.13" },
     { name = "seaborn", specifier = ">=0.12" },
-    { name = "ssqueezepy", specifier = ">=0.6.4" },
     { name = "umap-learn", specifier = ">=0.6" },
 ]
 
@@ -3189,22 +3187,6 @@ resolution-markers = [
 sdist = { url = "https://files.pythonhosted.org/packages/57/81/cca525e61310a48ce0e1e52e91e6decd9dbdf3c2c349ff650a97fb401378/soupsieve-4.1.6.tar.gz", hash = "sha256:7bf8e1f92ffd3fffa5ed6e6bea5522ffebb7ea54e1d50e53552f3f5973bd6290", size = 206795, upload-time = "2026-12-19T16:47:36.533Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/68/61/738a07f9d9db838bb0b81d3c99f3e0c812cbff141863174fcd6d5dea5517/soupsieve-4.1.6-py3-none-any.whl", hash = "sha256:85558f511c7d71e6695637939f3ff5997d54100abeca44df0d02903fe9368808", size = 66010, upload-time = "2026-12-19T16:47:35.489Z" },
-]
-
-[[package]]
-name = "ssqueezepy"
-version = "0.6.6"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "numba" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/ca/5b/7c118af4d2688cd724b7490589c7de1cbeaa4a796e5abf5d4e660f0d7de0/ssqueezepy-0.6.6.tar.gz", hash = "sha256:1c6e4417db1623e26d1264a6b89e5ca212cea24b2c9de9002c3ea13c791ba625", size = 121881, upload-time = "2025-08-02T04:34:17.453Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/fe/47/7716f05c037921bf74a66c7a48aedefa04a04c0beff5bdf8d53a71b15b94/ssqueezepy-0.6.6-py3-none-any.whl", hash = "sha256:ef9b8b805437613baf557701e68c64a4c56070adea64d79f326183f00892c164", size = 127715, upload-time = "2025-08-02T04:34:15.912Z" },
 ]
 
 [[package]]
