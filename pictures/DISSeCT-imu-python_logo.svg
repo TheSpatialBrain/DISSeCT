@@ -8,7 +8,7 @@
    version="1.1"
    id="svg1"
    inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
-   sodipodi:docname="DISSeCT GitHub logo.svg"
+   sodipodi:docname="DISSeCT_logo.svg"
    inkscape:export-filename="Image_for_EBRAINS.png"
    inkscape:export-xdpi="300"
    inkscape:export-ydpi="300"
@@ -29,10 +29,10 @@
      inkscape:document-units="mm"
      showguides="true"
      inkscape:zoom="1.5224958"
-     inkscape:cx="228.57206"
-     inkscape:cy="210.1812"
-     inkscape:window-width="3440"
-     inkscape:window-height="1403"
+     inkscape:cx="397.04543"
+     inkscape:cy="288.34234"
+     inkscape:window-width="1920"
+     inkscape:window-height="1121"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
@@ -532,6 +532,38 @@
        y2="47.668484"
        gradientUnits="userSpaceOnUse"
        gradientTransform="matrix(0.84718211,0,0,1.0199252,-205.39541,13.3914)" />
+    <linearGradient
+       id="SVGID_2_"
+       gradientUnits="userSpaceOnUse"
+       x1="97.044403"
+       y1="21.632099"
+       x2="155.6665"
+       y2="-34.5308"
+       gradientTransform="matrix(0.65670654,0,0,-0.65670654,-192.86408,-22.800082)"> <stop
+   offset="0"
+   style="stop-color:#FFE052"
+   id="stop3" />
+ <stop
+   offset="1"
+   style="stop-color:#FFC331"
+   id="stop4" />
+</linearGradient>
+    <linearGradient
+       id="SVGID_1_"
+       gradientUnits="userSpaceOnUse"
+       x1="63.815899"
+       y1="56.682899"
+       x2="118.4934"
+       y2="1.8225"
+       gradientTransform="matrix(0.65670654,0,0,-0.65670654,-192.86408,-22.800082)"> <stop
+   offset="0"
+   style="stop-color:#387EB8"
+   id="stop1" />
+ <stop
+   offset="1"
+   style="stop-color:#366994"
+   id="stop2" />
+</linearGradient>
   </defs>
   <g
      inkscape:label="Layer 1"
@@ -800,5 +832,23 @@
        inkscape:export-filename="/home/guillaume/Downloads/image1-95.png"
        inkscape:export-xdpi="300"
        inkscape:export-ydpi="300" />
+    <g
+       id="g1"
+       transform="matrix(0.40289431,0,0,0.40289431,63.546673,26.783218)"
+       style="stroke-width:2.48204"
+       inkscape:export-filename="logo.png"
+       inkscape:export-xdpi="300"
+       inkscape:export-ydpi="300">
+      <path
+         fill="url(#SVGID_1_)"
+         d="m 29.05469,143.13959 c -6.871494,0 -6.945313,2.66726 -6.945313,3.21627 0,0.83291 0,3.33216 0,3.33216 h 7.077604 v 1.00039 c 0,0 -7.369175,0 -9.888802,0 -2.103173,0 -4.746096,1.27874 -4.746096,6.94532 0,5.20514 2.061634,7.21809 4.142317,7.21809 0.617802,0 2.472267,0 2.472267,0 0,0 0,-2.58365 0,-3.47265 0,-1.45283 0.719931,-4.14232 4.076171,-4.14232 4.20952,0 5.283993,0 7.01966,0 1.032404,0 3.943879,-0.44873 3.943879,-3.81159 0,-3.55917 0,-4.73339 0,-6.40794 2.65e-4,-0.83423 -0.142346,-3.87773 -7.151687,-3.87773 z m -3.902605,2.24075 c 0.704321,0 1.27344,0.56886 1.27344,1.27344 0,0.70406 -0.569119,1.27344 -1.27344,1.27344 -0.70432,0 -1.273439,-0.56912 -1.273439,-1.27344 0,-0.70458 0.569119,-1.27344 1.273439,-1.27344 z"
+         id="path2"
+         style="fill:url(#SVGID_1_);stroke-width:0.656706" />
+      <path
+         fill="url(#SVGID_2_)"
+         d="m 29.153644,172.24375 c 6.868318,0 6.953779,-2.71753 6.953779,-3.21627 0,-0.83291 0,-3.33216 0,-3.33216 h -7.086071 v -1.00039 c 0,0 7.4168,0 9.888802,0 2.119048,0 4.746096,-1.31075 4.746096,-6.94532 0,-6.17061 -2.788179,-7.21809 -4.142317,-7.21809 -0.618066,0 -2.472266,0 -2.472266,0 0,0 0,2.70298 0,3.47265 0,1.45283 -0.696119,4.14232 -4.076171,4.14232 -4.209521,0 -5.153025,0 -7.019925,0 -1.029758,0 -3.943879,0.50165 -3.943879,3.81159 0,3.82984 0,4.83261 0,6.40794 0,1.38377 0.845608,3.87773 7.151952,3.87773 z m 3.902868,-2.24075 c -0.70432,0 -1.273439,-0.56912 -1.273439,-1.27344 0,-0.70432 0.568854,-1.27344 1.273439,-1.27344 0.704057,0 1.27344,0.56912 1.27344,1.27344 0,0.70432 -0.569383,1.27344 -1.27344,1.27344 z"
+         id="path4"
+         style="fill:url(#SVGID_2_);stroke-width:0.656706" />
+    </g>
   </g>
 </svg>
