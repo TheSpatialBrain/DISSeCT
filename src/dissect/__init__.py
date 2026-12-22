@@ -14,10 +14,12 @@ example notebooks (notebooks/00 to 05):
    (`dissect.time_frequency`, `compute_feature_cwt`).
 4. Clustering of the segments: with scikit-learn, see notebook 03.
 
-Angles and heading derived from the attitude are in `dissect.angles`,
-plotting helpers in `dissect.plotting_helpers` (polar plots need the `polar`
-extra) and `dissect.skeleton` (3D pose), and the default column names in
-`dissect.data_loading`.
+General functions for IMU data come from IMU-analysis (`imu_analysis`):
+angles and heading (`angle_between`, `heading_vector`), sphere maps and 3D
+plots of the attitude (`imu_analysis.sphere_plotting`, notebook 05). DISSeCT
+keeps its plotting helpers (`dissect.plotting_helpers`, colors and reference
+lines; `dissect.skeleton`, 3D pose) and the default column names
+(`dissect.data_loading`).
 
 The main functions are available directly, e.g. `dissect.compute_feature_all`.
 Modules are only loaded when first used, so that `import dissect` stays fast.
@@ -32,7 +34,6 @@ except PackageNotFoundError:  # not installed, e.g. imported from a source folde
     __version__ = "0.0.0"
 
 _SUBMODULES = [
-    "angles",
     "changepoint_detection",
     "data_loading",
     "imu_feature_extraction",
@@ -44,7 +45,6 @@ _SUBMODULES = [
 
 # Main functions, by module
 _FUNCTIONS = {
-    "angles": ["get_azimuth_estimate", "get_angle"],
     "changepoint_detection": ["kernelcpd_parallel", "approximate_gamma",
                               "chpt_to_label"],
     "imu_feature_extraction": ["compute_feature_all"],

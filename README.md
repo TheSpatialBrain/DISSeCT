@@ -17,7 +17,7 @@ DISSeCT is installed with [uv](https://docs.astral.sh/uv/), which downloads the 
 ```bash
 git clone https://github.com/TheSpatialBrain/DISSeCT
 cd DISSeCT
-uv sync --extra polar
+uv sync
 uv run jupyter lab
 ```
 
@@ -69,12 +69,10 @@ This creates a folder `DISSeCT` with the code, the example notebooks and the exa
 ### 5. Install Python and the dependencies
 
 ```bash
-uv sync --extra polar
+uv sync
 ```
 
 The first time, uv downloads Python 3.13 if needed and all the packages, which takes a few minutes; it then prints the list of installed packages. The packages and their versions are recorded in `uv.lock`, so everyone gets the same versions, on Windows, macOS and Linux. Running `uv sync` again later only installs what changed.
-
-The `polar` extra adds the packages needed for the polar plots of notebook `05_polar_plot` ([cartopy](https://scitools.org.uk/cartopy/) and [rfayat/angle_visualization](https://github.com/rfayat/angle_visualization)). Use `uv sync` alone if you do not need them.
 
 ### 6. Open the example notebooks
 
@@ -93,7 +91,7 @@ From the `DISSeCT` folder:
 
 ```bash
 git pull
-uv sync --extra polar
+uv sync
 ```
 
 ### Troubleshooting
@@ -108,6 +106,8 @@ uv sync --extra polar
 The attitude (tilt) of the head is estimated with the Extended Kalman Filter of the [ahrs](https://github.com/Mayitzin/ahrs) package (version 0.4.0), as ported to [Numba](https://numba.pydata.org/) in [TheSpatialBrain/IMU-analysis](https://github.com/TheSpatialBrain/IMU-analysis), which `uv sync` installs automatically. It replaces [rfayat/AHRS_cython](https://github.com/rfayat/AHRS_cython), which needed a compiler and relied on `ahrs` 0.3.0, whose EKF has an incorrect measurement Jacobian: the attitude estimates therefore differ slightly from those of the original paper (median difference of about 4 degrees on the example recording), and match the accelerometer of a still head slightly better.
 
 DISSeCT calls the functions of IMU-analysis directly (`imu_analysis.ahrs.ekf()` and `gravity_in_sensor_frame()`), with the parameters of [Fayat et al., 2021](https://doi.org/10.3390/s21186318) (`var_acc = 2e-3`, `var_gyr = 0.75`, `frame = "NED"`): see `notebooks/00_attitude_estimation.ipynb`. IMU-analysis also provides the steps that come before, for new recordings: offsets, alignment of the axes to the head reference frame (see its [notebook 4](https://github.com/TheSpatialBrain/IMU-analysis/blob/main/analysis/python/notebooks/4_running_ahrs_filters.ipynb)), and interpolation of saturated samples (`imu_analysis.interpolate_saturated()`, e.g. for a gyroscope that reached the limit of its range).
+
+IMU-analysis is also where DISSeCT's general functions for 3D directions now live: the angles and the heading used by the features (`angle_between()`, `heading_vector()`), and the sphere maps and 3D plots of notebook `05_polar_plot` (`imu_analysis.sphere_plotting`, adapted from [rfayat/angle_visualization](https://github.com/rfayat/angle_visualization), which is no longer needed, nor is cartopy). DISSeCT keeps the functions specific to behavioural mapping: segmentation, features, time-frequency analysis, clustering and the skeleton plots.
 
 ## Differences from the article
 
