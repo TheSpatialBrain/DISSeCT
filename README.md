@@ -1,6 +1,6 @@
 # DISSeCT
 
-<img src="pictures/logo.png" alt="IMU-analysis logo" align="right" height="150">
+<img src="pictures/logo.png" alt="DISSeCT logo" align="right" height="300">
 
 DISSeCT stands for "Decomposition of Inertial Sequences by Segmentation and Clustering in Tandem".
 
