@@ -17,8 +17,8 @@ DISSeCT is installed with [uv](https://docs.astral.sh/uv/), which downloads the 
 **Quick start** (if you already have Git and uv):
 
 ```bash
-git clone https://github.com/TheSpatialBrain/DISSeCT
-cd DISSeCT
+git clone https://github.com/TheSpatialBrain/DISSeCT-imu-python
+cd DISSeCT-imu-python
 uv sync
 uv run jupyter lab
 ```
@@ -62,11 +62,11 @@ Go to the folder where you want to put DISSeCT (here, your Documents folder), th
 
 ```bash
 cd ~/Documents
-git clone https://github.com/TheSpatialBrain/DISSeCT
-cd DISSeCT
+git clone https://github.com/TheSpatialBrain/DISSeCT-imu-python
+cd DISSeCT-imu-python
 ```
 
-This creates a folder `DISSeCT` with the code, the example notebooks and the example data (described in [`data/README.md`](data/README.md)). The last line moves into it: run all the following commands from this folder.
+This creates a folder `DISSeCT-imu-python` with the code, the example notebooks and the example data (described in [`data/README.md`](data/README.md)). The last line moves into it: run all the following commands from this folder.
 
 ### 5. Install Python and the dependencies
 
@@ -115,7 +115,7 @@ IMU-analysis is also where DISSeCT's general functions for 3D directions now liv
 
 The example notebooks run with current versions of the packages, which changes some results slightly compared with Fayat et al. (2025):
 
-- **Attitude estimate**: computed with the EKF of `ahrs` 0.4.0 instead of 0.3.0 (see above). The example data (`data/example_imu.pickle`) keeps the attitude estimates of the article.
-- **Segmentation**: `data/example_chpt.pickle` holds the segmentation of the article, used by `02_features.ipynb`. `01_changepoint.ipynb` estimates the bandwidth of the rbf kernel on the example recording (with a fixed random seed), whereas the article used a value computed on another recording, so it finds different change points.
+- **Attitude estimate**: computed with the EKF of `ahrs` 0.4.0 instead of 0.3.0 (see above). The example data (`data/example_imu.parquet`) keeps the attitude estimates of the article.
+- **Segmentation**: `data/example_chpt.parquet` holds the segmentation of the article, used by `02_features.ipynb`. `01_changepoint.ipynb` estimates the bandwidth of the rbf kernel on the example recording (with a fixed random seed), whereas the article used a value computed on another recording, so it finds different change points.
 - **Features**: with the article's segmentation, `02_features.ipynb` reproduces the features of the article for the example recording, except the gyroscope zero crossings (`gx/gy/gz_zerocrossing`), which now count crossings through exactly 0 in both directions (a few percent of the segments differ), and the time-frequency features. These are computed with [ssqueezepy](https://github.com/OverLordGoldDragon/ssqueezepy) instead of an R implementation: on the example recording, they correlate with those of the article (r = 0.86 to 0.90 per feature) but on a different scale (about 1.2 lower in log10 units), and their names differ (`gx_2.5-5.0` here, `gx-2.5-5.0` in `features.pickle`).
-- **Clustering**: `03_clustering.ipynb` clusters the features of the article (`data/features.pickle`). With recent versions of scikit-learn, the Gaussian mixture gives different clusters than in the article for the same random seed (the stored outputs of the article are in `data/summary_table.pickle`); different seeds already give clusterings that differ as much.
+- **Clustering**: `03_clustering.ipynb` clusters the features of the article (`data/features.parquet`). With recent versions of scikit-learn, the Gaussian mixture gives different clusters than in the article for the same random seed (the stored outputs of the article are in `data/summary_table.parquet`); different seeds already give clusterings that differ as much.
