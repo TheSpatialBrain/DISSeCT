@@ -1,6 +1,6 @@
 # DISSeCT
 
-<img src="pictures/logo.png" alt="DISSeCT logo" align="right" height="350">
+<img src="pictures/logo2.png" alt="DISSeCT logo" align="right" height="350">
 
 DISSeCT stands for "Decomposition of Inertial Sequences by Segmentation and Clustering in Tandem".
 
